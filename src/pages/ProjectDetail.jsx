@@ -68,7 +68,7 @@ const ProjectDetail = () => {
         </li>
         <li className="flex flex-col gap-3 sm:flex-row sm:items-start sm:gap-16">
           <h4 className="shrink-0">Tech</h4>
-          <div className="flex flex-wrap">
+          <div className="flex flex-wrap gap-2">
             {project.tech_stack?.map((tech) => (
               <span
                 key={tech}
