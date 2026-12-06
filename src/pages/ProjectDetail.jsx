@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { supabase } from "../lib/supabase";
+import { getProjects } from "../lib/api";
 import { Link, useParams } from "react-router";
 import Carousel from "../components/carousel";
 
@@ -19,8 +19,7 @@ const ProjectDetail = () => {
 
   useEffect(() => {
     async function fetchProjects() {
-      const { data, error } = await supabase.from("Projects").select("*");
-
+      const { data, error } = await getProjects();
       if (error) {
         setErrorMsg(error.message);
       } else {
