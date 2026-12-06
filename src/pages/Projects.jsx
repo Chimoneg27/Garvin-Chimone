@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { supabase } from "../lib/supabase";
+import { getProjects } from "../lib/api";
 import { Link } from "react-router";
 import { faArrowRight } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
@@ -18,7 +18,7 @@ const Projects = () => {
 
   useEffect(() => {
     async function fetchProjects() {
-      const { data, error } = await supabase.from("Projects").select("*");
+      const { data, error } = await getProjects();
 
       if (error) {
         setErrorMsg(error.message);

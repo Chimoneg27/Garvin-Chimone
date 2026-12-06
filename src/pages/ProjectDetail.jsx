@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { supabase } from "../lib/supabase";
+import { getProjects } from "../lib/api";
 import { Link, useParams } from "react-router";
 import Carousel from "../components/carousel";
 
@@ -19,8 +19,7 @@ const ProjectDetail = () => {
 
   useEffect(() => {
     async function fetchProjects() {
-      const { data, error } = await supabase.from("Projects").select("*");
-
+      const { data, error } = await getProjects();
       if (error) {
         setErrorMsg(error.message);
       } else {
@@ -69,7 +68,7 @@ const ProjectDetail = () => {
         </li>
         <li className="flex flex-col gap-3 sm:flex-row sm:items-start sm:gap-16">
           <h4 className="shrink-0">Tech</h4>
-          <div className="flex flex-wrap">
+          <div className="flex flex-wrap gap-2">
             {project.tech_stack?.map((tech) => (
               <span
                 key={tech}
