@@ -5,13 +5,15 @@ import { BrowserRouter } from "react-router-dom";
 import { followingDotCursor } from "cursor-effects";
 import './styles/index.css'
 // trailingCursor
-new followingDotCursor({
-  particles: 8,
-  rate: 0.1,
-  baseImageSrc: "",
-  color: "#7E22CE",
-  size: 3
-})
+if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+  new followingDotCursor({
+    particles: 8,
+    rate: 0.1,
+    baseImageSrc: "",
+    color: "#7E22CE",
+    size: 3
+  })
+}
 
 createRoot(document.getElementById("root")).render(
   <StrictMode>
