@@ -24,7 +24,6 @@ const Projects = () => {
         setErrorMsg(error.message);
       } else {
         setProjects(data);
-        console.log(data);
       }
       setLoading(false);
     }
